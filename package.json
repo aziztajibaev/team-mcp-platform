@@ -1,0 +1,21 @@
+{
+  "name": "team-mcp-platform",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "build": "npm run build -w @team-mcp/shared && npm run build -w @team-mcp/db && npm run build -w @team-mcp/ingest && npm run build -w @team-mcp/mcp-server && npm run build -w @team-mcp/web",
+    "build:all": "npm run build --workspaces --if-present",
+    "dev:mcp": "npm run dev -w @team-mcp/mcp-server",
+    "dev:web": "npm run dev -w @team-mcp/web",
+    "clean:web": "npm run clean -w @team-mcp/web",
+    "dev": "npm run dev:mcp",
+    "db:migrate": "npm run migrate -w @team-mcp/db",
+    "start:stdio": "npm run start:stdio -w @team-mcp/mcp-server"
+  }
+}

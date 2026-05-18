@@ -1,0 +1,2 @@
+# Optional: add other local services here. The app uses SQLite by default (see DATABASE_URL in .env).
+services: {}

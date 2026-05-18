@@ -1,0 +1,11 @@
+node_modules
+data
+docs/*.mp4
+apps/web/.next
+apps/*/dist
+packages/*/dist
+*.tsbuildinfo
+**/*.tsbuildinfo
+.git
+.gitignore
+npm-debug.log*

@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "noEmit": false
+  },
+  "references": [
+    { "path": "../../packages/db" },
+    { "path": "../../packages/ingest" },
+    { "path": "../../packages/shared" }
+  ],
+  "include": ["src/**/*.ts"]
+}

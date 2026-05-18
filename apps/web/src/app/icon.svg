@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MCP Smartup">
+  <defs>
+    <linearGradient id="bg" x1="10" x2="54" y1="8" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4bc3a1" />
+      <stop offset="0.58" stop-color="#2aa889" />
+      <stop offset="1" stop-color="#166a63" />
+    </linearGradient>
+    <linearGradient id="shine" x1="18" x2="48" y1="10" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.42" />
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0d0f12" />
+  <rect x="6" y="6" width="52" height="52" rx="12" fill="url(#bg)" />
+  <rect x="7" y="7" width="50" height="50" rx="11" fill="url(#shine)" />
+  <path
+    d="M18 44V20h6.2l7.7 11.9L39.6 20H46v24h-6.4V30.3l-6 9h-3.5l-6-9V44H18Z"
+    fill="#ffffff"
+  />
+  <path
+    d="M15 50h34"
+    fill="none"
+    stroke="#d7fff2"
+    stroke-linecap="round"
+    stroke-opacity="0.72"
+    stroke-width="2"
+  />
+</svg>

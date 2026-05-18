@@ -1,0 +1,42 @@
+services:
+  mcp-smartup:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_MCP_HTTP_URL: ${NEXT_PUBLIC_MCP_HTTP_URL:-https://mcp.greenwhite.uz/mcp}
+        MCP_INTERNAL_URL: ${MCP_INTERNAL_URL:-http://127.0.0.1:3000/mcp}
+    image: mcp-smartup:production
+    container_name: mcp-smartup
+    restart: unless-stopped
+    ports:
+      - "8888:8888"
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+      MCP_REPO_ROOT: /app
+      DATABASE_URL: file:./data/teammcp.db
+      MCP_HTTP_HOST: 127.0.0.1
+      MCP_PORT: "3000"
+      WEB_HOST: 127.0.0.1
+      WEB_PORT: "3001"
+      PUBLIC_HOST: 0.0.0.0
+      PUBLIC_PORT: "8888"
+      NEXT_PUBLIC_MCP_HTTP_URL: ${NEXT_PUBLIC_MCP_HTTP_URL:-https://mcp.greenwhite.uz/mcp}
+      ALLOW_PUBLIC_REGISTRATION: "true"
+    volumes:
+      - mcp-smartup-data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "node -e \"fetch('http://127.0.0.1:8888/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  mcp-smartup-data:
+    name: mcp-smartup-data
